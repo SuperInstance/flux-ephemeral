@@ -1,4 +1,10 @@
 [package]
+description = "Sandboxed task lifecycle in Rust: TTL expiry, CPU and memory budgets, expiry handling and output capture"
+license = "MIT"
+repository = "https://github.com/SuperInstance/flux-ephemeral"
+readme = "README.md"
+keywords = ["sandbox", "ttl", "lifecycle", "budgets", "flux"]
+categories = ["science", "command-line-utilities"]
 name = "flux-ephemeral"
 version = "0.1.0"
 edition = "2021"
