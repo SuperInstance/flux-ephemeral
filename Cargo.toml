@@ -6,5 +6,6 @@ readme = "README.md"
 keywords = ["sandbox", "ttl", "lifecycle", "budgets", "flux"]
 categories = ["science", "command-line-utilities"]
 name = "flux-ephemeral"
-version = "0.1.0"
+version = "0.1.1"
+documentation = "https://docs.rs/flux-ephemeral"
 edition = "2021"

@@ -1,3 +1,4 @@
+#![doc = include_str!("../README.md")]
 #[derive(Clone, Debug, PartialEq)]
 pub enum TaskState {
     Spawned,
@@ -31,6 +32,12 @@ pub struct Manager {
     next_id: u32,
 }
 
+impl Default for Manager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Manager {
     pub fn new() -> Self {
         Self {
@@ -57,7 +64,7 @@ impl Manager {
             state: TaskState::Spawned,
             owner_id: owner,
             created: now,
-            deadline: now + ttl,
+            deadline: now.saturating_add(ttl),
             ttl,
             cpu_budget,
             cpu_used: 0,
@@ -70,6 +77,8 @@ impl Manager {
         id
     }
 
+    // Eight parameters mirror the task record fields; a builder would be a breaking API change.
+    #[allow(clippy::too_many_arguments)]
     pub fn spawn_at(
         &mut self,
         name: &str,
@@ -88,7 +97,7 @@ impl Manager {
             state: TaskState::Spawned,
             owner_id: owner,
             created: now,
-            deadline: now + ttl,
+            deadline: now.saturating_add(ttl),
             ttl,
             cpu_budget,
             cpu_used: 0,
@@ -161,7 +170,7 @@ impl Manager {
         let task = self.find_mut(id).ok_or("task not found")?;
         match task.state {
             TaskState::Running => {
-                task.cpu_used += cycles;
+                task.cpu_used = task.cpu_used.saturating_add(cycles);
                 if task.cpu_used > task.cpu_budget {
                     task.state = TaskState::Failed;
                     return Err("cpu budget exceeded");
